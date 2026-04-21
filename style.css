@@ -1,0 +1,147 @@
+body {
+    color: black;
+    background-color: white;
+    display: flex;
+}
+
+section {
+    display: none;
+}
+
+button {
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+section.selected {
+    display: block;
+    margin: auto;
+}
+
+section.game.selected {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    padding: 3rem;
+    border-radius: 1rem;
+    border: 1px solid #5d5d5d;
+
+    div {
+        display: flex;
+        gap: 0 1rem;
+
+        &.field {
+            flex-direction: column;
+            flex: 1 1 0;
+            gap: 0.25rem;
+
+            input {
+                padding-inline: 8px;
+                padding-block: 4px;
+
+                border: 1px solid #5d5d5d;
+            }
+        }
+    }
+}
+
+span.player {
+    font-size: 1.2rem;
+    font-weight: 600;
+
+    &.blue {
+        color: cornflowerblue;
+    }
+
+    &.red {
+        color: salmon;
+    }
+}
+
+table {
+    border: 3px solid black;
+    aspect-ratio: 1 / 1;
+    width: 60vm;
+    min-width: 400px;
+    border-spacing: 0px;
+
+    tr:not(:last-child) {
+        td {
+            &:not(:last-child) {
+                &::before {
+                    content: "";
+                    width: 3px;
+                    height: 3px;
+                    background-color: #ccc;
+                    position: absolute;
+                    bottom: 0;
+                    right: 0;
+                    translate: 1.5px 1.5px;
+                }
+            }
+        }
+    }
+
+    td {
+        position: relative;
+        cursor: pointer;
+        box-sizing: border-box;
+
+        &:hover {
+            background-color: #cccccc7d;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -1.5px;
+
+        }
+
+        &[data-top]::after,
+        &[top]::after {
+            border-top: 3px solid black;
+        }
+
+        &[data-bottom]::after,
+        &[bottom]::after {
+            border-bottom: 3px solid black;
+        }
+
+        &[data-left]::after,
+        &[left]::after {
+            border-left: 3px solid black;
+        }
+
+        &[data-right]::after,
+        &[right]::after {
+            border-right: 3px solid black;
+        }
+
+
+        &.marked.blue {
+            background: color-mix(cornflowerblue, 80% transparent);
+        }
+
+        &.marked.red {
+            background: color-mix(salmon, 80% transparent);
+        }
+    }
+}

@@ -1,0 +1,40 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dots and Sticks</title>
+
+    <link href="style.css" rel="stylesheet" />
+    <script src="main.js" defer type="module"></script>
+</head>
+
+<body>
+    <section class="form selected">
+        <h1>Sticks & Dots</h1>
+        <form>
+            <div>
+                <div class="field">
+                    <label for="row">Rows</label>
+                    <input name="row" min="0" value="10" type="number" />
+                </div>
+                <div class="field">
+                    <label for="col">Cols</label>
+                    <input name="col" min="0" value="10" type="number" />
+                </div>
+            </div>
+
+            <button type="submit">PLAY</button>
+        </form>
+    </section>
+    <section class="game">
+        <div>
+            <span class="player blue">Player #1</span>
+            <button>Next Turn</button>
+        </div>
+        <!-- <canvas>your browser does not support canvas</canvas> -->
+        <table></table>
+    </section>
+</body>
+
+</html>
