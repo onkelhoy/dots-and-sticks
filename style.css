@@ -22,12 +22,12 @@ section.game.selected {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
 
-    div {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
+section.game.selected div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 h1 {
@@ -38,110 +38,103 @@ form {
     display: flex;
     flex-direction: column;
     gap: 4rem;
-
     padding: 3rem;
     border-radius: 1rem;
     border: 1px solid #5d5d5d;
+}
 
-    div {
-        display: flex;
-        gap: 0 1rem;
+form div {
+    display: flex;
+    gap: 0 1rem;
+}
 
-        &.field {
-            flex-direction: column;
-            flex: 1 1 0;
-            gap: 0.25rem;
+form div.field {
+    flex-direction: column;
+    flex: 1 1 0;
+    gap: 0.25rem;
+}
 
-            input {
-                padding-inline: 8px;
-                padding-block: 4px;
-
-                border: 1px solid #5d5d5d;
-            }
-        }
-    }
+form div.field input {
+    padding-inline: 8px;
+    padding-block: 4px;
+    border: 1px solid #5d5d5d;
 }
 
 span.player {
     font-size: 1.2rem;
     font-weight: 600;
+}
 
-    &.blue {
-        color: cornflowerblue;
-    }
+span.player.blue {
+    color: cornflowerblue;
+}
 
-    &.red {
-        color: salmon;
-    }
+span.player.red {
+    color: salmon;
 }
 
 table {
     border: 3px solid black;
-    aspect-ratio: 1 / 1;
-    width: 60vm;
+    width: 60vw;
+    height: 60vw;
     min-width: 400px;
+    min-height: 400px;
     border-spacing: 0px;
+}
 
-    tr:not(:last-child) {
-        td {
-            &:not(:last-child) {
-                &::before {
-                    content: "";
-                    width: 3px;
-                    height: 3px;
-                    background-color: #ccc;
-                    position: absolute;
-                    bottom: 0;
-                    right: 0;
-                    translate: 1.5px 1.5px;
-                }
-            }
-        }
-    }
+table tr:not(:last-child) td:not(:last-child)::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    background-color: #ccc;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    translate: 1.5px 1.5px;
+}
 
-    td {
-        position: relative;
-        cursor: pointer;
-        box-sizing: border-box;
+table td {
+    position: relative;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 2rem;
+    height: 2rem;
+}
 
-        &:hover {
-            background-color: #cccccc7d;
-        }
+table td:hover {
+    background-color: #cccccc7d;
+}
 
-        &::after {
-            content: '';
-            position: absolute;
-            inset: -1.5px;
+table td::after {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+}
 
-        }
+table td[data-top]::after,
+table td[top]::after {
+    border-top: 3px solid black;
+}
 
-        &[data-top]::after,
-        &[top]::after {
-            border-top: 3px solid black;
-        }
+table td[data-bottom]::after,
+table td[bottom]::after {
+    border-bottom: 3px solid black;
+}
 
-        &[data-bottom]::after,
-        &[bottom]::after {
-            border-bottom: 3px solid black;
-        }
+table td[data-left]::after,
+table td[left]::after {
+    border-left: 3px solid black;
+}
 
-        &[data-left]::after,
-        &[left]::after {
-            border-left: 3px solid black;
-        }
+table td[data-right]::after,
+table td[right]::after {
+    border-right: 3px solid black;
+}
 
-        &[data-right]::after,
-        &[right]::after {
-            border-right: 3px solid black;
-        }
+table td.marked.blue {
+    background: color-mix(in srgb, cornflowerblue 20%, transparent);
+}
 
-
-        &.marked.blue {
-            background: color-mix(cornflowerblue, 80% transparent);
-        }
-
-        &.marked.red {
-            background: color-mix(salmon, 80% transparent);
-        }
-    }
+table td.marked.red {
+    background: color-mix(in srgb, salmon 20%, transparent);
 }
